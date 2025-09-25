@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #1a73e8;
+    }
+
+    .settings-btn {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      color: #5f6368;
+      transition: background 0.2s;
+      flex: none;
+    }
+
+    .settings-btn:hover {
+      background: #f1f3f4;
+    }
+
+    .description {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    button.primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    button.primary:hover {
+      background: #1557b0;
+    }
+
+    button.secondary {
+      background: #f8f9fa;
+      color: #1a73e8;
+      border: 1px solid #dadce0;
+    }
+
+    button.secondary:hover {
+      background: #e8f0fe;
+    }
+
+    button.stop {
+      background: #ea4335;
+      color: white;
+      border: 1px solid #d33b2c;
+    }
+
+    button.stop:hover {
+      background: #d33b2c;
+    }
+
+    button:disabled {
+      background: #f1f3f4 !important;
+      color: #9aa0a6 !important;
+      cursor: not-allowed;
+      border-color: #dadce0 !important;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: #5f6368;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 4px;
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .status.loading {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    .api-key-notice {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .api-key-notice a {
+      color: #856404;
+      text-decoration: underline;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #0c5460;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .diagnostics {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 4px;
+      border: 1px solid #dadce0;
+      font-size: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .diagnostics-header {
+      margin-bottom: 10px;
+      color: #1a73e8;
+    }
+
+    .diagnostics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .diagnostic-item {
+      padding: 4px 8px;
+      border-radius: 3px;
+      background: white;
+      border-left: 3px solid #dadce0;
+      font-family: monospace;
+      line-height: 1.3;
+    }
+
+    .diagnostic-item.analyzing {
+      border-left-color: #1a73e8;
+      background: #e8f0fe;
+    }
+
+    .diagnostic-item.analyzed {
+      border-left-color: #34a853;
+      background: #e6f4ea;
+    }
+
+    .diagnostic-item.grouping {
+      border-left-color: #fbbc04;
+      background: #fef7e0;
+    }
+
+    .diagnostic-item.completed {
+      border-left-color: #34a853;
+      background: #e6f4ea;
+      font-weight: bold;
+    }
+
+    .diagnostic-item.batch-completed {
+      border-left-color: #137333;
+      background: #ceead6;
+      font-weight: bold;
+    }
+
+    .diagnostic-item.error {
+      border-left-color: #ea4335;
+      background: #fce8e6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🤖 AI Tab Grouper</h1>
+    <button id="settingsButton" class="settings-btn" title="Settings">⚙️</button>
+  </div>
+  <div class="description">
+    Automatically organize your open tabs into logical groups using Claude AI.
+  </div>
+
+  <div class="button-group">
+    <button id="groupButton" class="primary">Smart Group New Tabs</button>
+    <button id="fullGroupButton" class="secondary">Regroup All Tabs</button>
+  </div>
+
+  <div class="button-group" id="stopButtonGroup" style="display: none;">
+    <button id="stopButton" class="stop">⏹️ Stop Processing</button>
+  </div>
+
+  <div class="help-text">
+    <strong>Smart Group:</strong> Only groups new tabs, adds to existing groups when possible.<br>
+    <strong>Regroup All:</strong> Reorganizes all tabs into new groups.
+  </div>
+
+  <div id="status" class="status" style="display: none;"></div>
+
+  <div id="diagnostics" class="diagnostics" style="display: none;">
+    <div class="diagnostics-header">
+      <strong>Analysis Progress</strong>
+    </div>
+    <div id="diagnosticsList" class="diagnostics-list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

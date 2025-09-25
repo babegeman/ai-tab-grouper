@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "AI Tab Grouper",
+  "version": "0.1.0",
+  "description": "Automatically group Chrome tabs using Claude AI - Alpha Release",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "options_page": "options.html",
+  "host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Group Tabs with AI",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

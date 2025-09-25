@@ -1,0 +1,20 @@
+{
+  "name": "ai-tab-grouper",
+  "version": "0.1.0",
+  "description": "Chrome extension that automatically groups tabs using Claude AI - Alpha Release",
+  "scripts": {
+    "build": "npm run zip",
+    "zip": "zip -r ai-tab-grouper-v0.1.0-alpha.zip . -x 'node_modules/*' '*.git*' 'package*.json' '.DS_Store'",
+    "test": "echo 'Manual testing required - load extension in Chrome Developer mode'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "ai",
+    "claude",
+    "tab-management",
+    "productivity"
+  ],
+  "author": "Brady Begeman",
+  "license": "MIT",
+  "devDependencies": {}
+}
