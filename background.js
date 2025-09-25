@@ -293,10 +293,10 @@ async function getTabSummary(tab) {
       },
       body: JSON.stringify({
         model: 'claude-3-5-haiku-20241022',
-        max_tokens: 50,
+        max_tokens: 150,
         messages: [{
           role: 'user',
-          content: `Briefly describe this page in 5-10 words:\nTitle: ${tab.title}\nURL: ${tab.url}${context.metaDescription ? `\nDescription: ${context.metaDescription}` : ''}`
+          content: `Briefly describe this page in 25-50 words:\nTitle: ${tab.title}\nURL: ${tab.url}${context.metaDescription ? `\nDescription: ${context.metaDescription}` : ''}`
         }]
       }),
       signal: controller.signal
